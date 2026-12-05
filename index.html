@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pillar's Space — Monitor Instagram</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="logo">Pillar's <span>Space</span><small>MANAJEMEN KONTEN</small></div>
+  <div class="account"><b>@MasjidMuslimBillionaire</b><small>INSTAGRAM</small></div>
+  <nav>
+    <a id="nav-monitor" href="#monitor" class="active">Monitor Data</a>
+    <a id="nav-er" href="#er">Engagement Rate</a>
+  </nav>
+</aside>
+
+<main>
+  <div id="view-monitor" class="view">
+  <header>
+    <div>
+      <h1>PERFORMANCE MONITOR</h1>
+      <p id="info"></p>
+    </div>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Cari judul…" aria-label="Cari judul">
+      <select id="type" aria-label="Jenis konten">
+        <option value="">Semua jenis</option>
+        <option>Reels</option><option>Carousel</option><option>Foto</option>
+      </select>
+      <select id="sort" aria-label="Urutkan">
+        <option value="date">Terbaru</option>
+        <option value="views">Views tertinggi</option>
+        <option value="likes">Likes tertinggi</option>
+      </select>
+      <button id="add" class="primary">+ Tambah Konten</button>
+    </div>
+  </header>
+
+  <section id="cards"></section>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Konten</th><th>Tanggal Upload</th><th>Statistik Instagram</th><th>Aksi</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <button id="export">Ekspor CSV</button>
+    <label class="button">Impor CSV<input id="import" type="file" accept=".csv" hidden></label>
+    <span>Data tersimpan di browser ini. Ekspor CSV secara rutin sebagai cadangan.</span>
+  </footer>
+  </div>
+
+  <div id="view-er" class="view" hidden>
+    <header>
+      <div>
+        <h1>ENGAGEMENT RATE</h1>
+        <p id="er-info"></p>
+      </div>
+      <input id="month" type="month" aria-label="Pilih bulan">
+    </header>
+
+    <section id="er-cards"></section>
+
+    <section class="panel">
+      <h2 id="recap-title"></h2>
+      <p id="recap-text"></p>
+      <div class="chart-grid recap">
+        <div><h3>Views per minggu</h3><div id="chart-week-views" class="columns"></div></div>
+        <div><h3>Interaksi per minggu</h3><div id="chart-week-interactions" class="columns"></div></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Tren Engagement Rate (3 bulan)</h2>
+      <div id="chart-trend" class="columns"></div>
+    </section>
+
+    <div class="chart-grid">
+      <section class="panel">
+        <h2>ER per konten (8 tertinggi)</h2>
+        <div id="chart-posts"></div>
+      </section>
+      <section class="panel">
+        <h2>Komposisi interaksi</h2>
+        <div id="chart-parts"></div>
+      </section>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead id="er-head"></thead>
+        <tbody id="er-compare"></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Konten bulan ini</th><th>Views</th><th>Interaksi</th><th>ER</th></tr></thead>
+        <tbody id="er-posts"></tbody>
+      </table>
+    </div>
+
+    <footer><span>ER = (likes + komentar + shares + saves) ÷ views × 100. Konten dikelompokkan menurut bulan upload.</span></footer>
+  </div>
+</main>
+
+<dialog id="dialog">
+  <form id="form" method="dialog">
+    <h2 id="formTitle"></h2>
+    <label>Judul<input name="title" required></label>
+    <label>Jenis<select name="type"><option>Reels</option><option>Carousel</option><option>Foto</option></select></label>
+    <label>Tanggal upload<input name="date" type="date" required></label>
+    <label>Link postingan (opsional)<input name="link" type="url" placeholder="https://www.instagram.com/…"></label>
+    <div class="grid">
+      <label>Views<input name="views" type="number" min="0" value="0"></label>
+      <label>Likes<input name="likes" type="number" min="0" value="0"></label>
+      <label>Komentar<input name="comments" type="number" min="0" value="0"></label>
+      <label>Shares<input name="shares" type="number" min="0" value="0"></label>
+      <label>Saves<input name="saves" type="number" min="0" value="0"></label>
+    </div>
+    <div class="actions">
+      <button value="cancel" formnovalidate>Batal</button>
+      <button value="save" class="primary">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+<script src="er.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>
